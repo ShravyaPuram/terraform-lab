@@ -2,6 +2,8 @@ name: Terraform Validation
 
 on:
   push:
+    branches:
+      - main
 
 jobs:
   terraform:
@@ -14,14 +16,18 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v2
 
-      - name: Terraform Format
-        run: terraform fmt -check -recursive
-
       - name: Terraform Init
         run: terraform init
+        working-directory: ./day5
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive
+        working-directory: ./day5
 
       - name: Terraform Validate
         run: terraform validate
+        working-directory: ./day5
 
       - name: Terraform Plan
         run: terraform plan
+        working-directory: ./day5
